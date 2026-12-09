@@ -1,16 +1,18 @@
 :root {
-    /* Color palette */
-    --primaryText: #FFFFFF;
-    --secondaryText: #E8DDC8;
-    --primary: rgba(72, 62, 49, .75);
-    --secondary: rgba(139, 73, 61, .85);
-    --buttonHover: rgba(104, 116, 90, .85);
-    --smallButtonHover: rgba(48, 43, 39, .45);
+    --primaryText: #fbf8f3;          /* porch-column white */
+    --secondaryText: #9fd0ff;        /* sky */
+    --primary: rgba(150, 66, 40, .88);        /* brick */
+    --secondary: rgba(24, 92, 160, .90);      /* open section: deep sky */
+    --buttonHover: rgba(120, 50, 30, .92);    /* shaded brick */
+    --smallButtonHover: rgba(200, 161, 74, .35); /* dry-grass gold */
+    --railing: rgba(24, 21, 20, .62);         /* railing black */
+    --headingFont: "Fraunces", Georgia, "Times New Roman", serif;
+    --bodyFont: "Work Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
     box-sizing: border-box;
-    /* Keeps button boxes within phone screen width */
+    /* keeps button boxes within phone screen width */
     -ms-text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
     height: 100%;
@@ -25,64 +27,48 @@ html {
 body {
     margin: 0;
     min-height: 100%;
-
-    /* Website background photograph with a subtle dark overlay */
-    background:
-        linear-gradient(
-            rgba(30, 27, 24, 0.30),
-            rgba(30, 27, 24, 0.30)
-        ),
-        url("./IMG_2576.JPG");
-
-    /* Prevents the browser from repeating the background */
+    /* Background photo. The gradient darkens it so the white text stays readable; raise the 0.35 values for a darker photo. */
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(background.jpg);
     background-repeat: no-repeat;
-
-    /* Centers the background photograph */
     background-position: center;
-    /* Keeps the background fixed while scrolling */
+    /* Keeps the background still while the content scrolls */
     background-attachment: fixed;
-
-    /* Resizes the image to cover the entire screen */
+    /* Resizes the background image to cover the entire container */
     background-size: cover;
-
-    /* Main website font */
-    font-family: Futura, Verdana, sans-serif;
-
+    background-color: #1d1b1a; /* shows while the photo loads */
+    font-family: var(--bodyFont);
     line-height: 1.5;
     font-size: 18px;
-
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
 }
 
-/* Headings */
-
 h1 {
-    font-size: 1em;
-    font-family: Georgia, serif;
-    letter-spacing: .5px;
+    font-family: var(--headingFont);
+    font-weight: 700;
+    font-size: 1.35em;
+    letter-spacing: .01em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
 }
 
 h2 {
-    font-size: 1em;
+    font-family: var(--headingFont);
+    font-weight: 500;
+    font-size: 1.1em;
     margin-bottom: 0;
-    font-family: Georgia, serif;
-    letter-spacing: .5px;
 }
-
-/* Images */
 
 img {
     margin: .5em 1em;
+    border: 3px solid var(--primaryText);
     border-radius: 50%;
     height: 150px;
     max-width: 100%;
     object-fit: cover;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
 }
-
-/* Main layout */
 
 .container {
     text-align: center;
@@ -91,7 +77,6 @@ img {
     margin-right: auto;
     margin-left: auto;
     flex: 1;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -102,29 +87,28 @@ img {
     width: 100%;
 }
 
-/* Text colors */
-
 .main-text-color {
     color: var(--primaryText);
 }
 
 .name {
     color: var(--secondaryText);
+    font-family: var(--headingFont);
 }
 
 .name strong {
-    background-color: rgba(48, 43, 39, 0.65);
-    padding: 2px 6px;
-    border-radius: 3px;
+    background-color: var(--railing);
+    padding: 0 .2em;
+    border-radius: 4px;
 }
 
-/* Section headings */
+.intro {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
 
 .section-header {
     padding-top: .5em;
 }
-
-/* Buttons and containers */
 
 .button,
 .intro,
@@ -139,60 +123,51 @@ img {
     text-align: center;
 }
 
-/* Main buttons */
-
-.button,
-.external-link {
+.button, .external-link {
     border: 1px solid var(--primaryText);
     border-radius: 20px;
-    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.24);
+    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.30);
     overflow: hidden;
     white-space: nowrap;
     display: inline-block;
     background-color: var(--primary);
     cursor: pointer;
     transition: 0.2s all;
+    font-weight: 500;
 }
 
 .button:not(.highlight) {
     background-color: var(--primary);
 }
 
-/* Button hover effect */
-
 @media (hover: hover) {
-    .button:hover {
-        background-color: var(--buttonHover);
-    }
+    .button:hover { background-color: var(--buttonHover); }
 }
-
-/* Highlighted button */
 
 .button.highlight {
     background-color: var(--secondary);
 }
 
-/* Button click effect */
-
-.button:active,
-.external-link:active {
-    transform: scale(0.98);
-    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
+.button:focus-visible,
+.external-link:focus-visible {
+    outline: 3px solid var(--secondaryText);
+    outline-offset: 2px;
 }
 
-/* Introduction section */
+.button:active, .external-link:active {
+    transform: scale(0.98);
+    /* Scaling button to 0.98 to its original size */
+    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
+    /* Lowering the shadow */
+}
 
 .intro {
     margin: 0 auto;
 }
 
-/* Website sections */
-
 .section {
     margin-top: 1em;
 }
-
-/* Expandable sections */
 
 .slidedown {
     margin: 0 auto;
@@ -200,28 +175,21 @@ img {
     -webkit-transition: height .4s ease;
     -o-transition: height .4s ease;
     transition: height .4s ease;
-
     overflow: hidden;
     height: 0;
 }
 
-/* External links */
-
 .external-link {
     border: 1px solid var(--primaryText);
     border-radius: 20px;
-    background-color: transparent;
-
+    background-color: var(--railing);
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 0;
     margin: .5em auto 1.5em auto;
-
     text-decoration: none;
     color: inherit;
-
     height: 2em;
     width: 6em;
 }
@@ -230,42 +198,38 @@ img {
     background-color: var(--smallButtonHover);
 }
 
-/* Description section */
-
 .description {
     display: flex;
     text-align: left;
     flex-direction: column;
-    padding: 0 .6em;
+    padding: .4em .8em;
+    margin-top: .4em;
+    background-color: var(--railing);
+    border-radius: 14px;
 }
 
 .description > p {
     margin: .5em 0;
 }
 
-/* Footer */
-
 .footer {
-    font-size: .66em;
-    background-color: rgba(48, 43, 39, .70);
-    color: rgba(232, 221, 200, .90);
-    text-decoration: none;
-
-    width: 100%;
-    min-height: 3em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    position: relative;
+  font-size: .66em;
+  background-color: rgba(24, 21, 20, .7);
+  color: rgba(240, 236, 230, .85);
+  text-decoration: none;
+  width: 100%;
+  min-height: 3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .footer a {
     color: inherit;
 }
 
-/* Tablet and larger screens */
-
+/* Media queries change style properties according to screen width. At 540px or wider (bigger than a standard phone), .container is 540px and the buttons and intro are 85% of its width */
 @media (min-width: 540px) {
     .container {
         max-width: 540px;
@@ -278,8 +242,7 @@ img {
     }
 }
 
-/* Desktop screens */
-
+/* At 768px or wider (tablet or larger), .container is 768px and the buttons and intro are 40% of its width */
 @media (min-width: 768px) {
     .container {
         max-width: 768px;
