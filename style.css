@@ -32,7 +32,7 @@ body {
             rgba(30, 27, 24, 0.30),
             rgba(30, 27, 24, 0.30)
         ),
-        url("images/IMG_2576.JPG");
+         url("./IMG_2576.JPG");
 
     /* Prevents the browser from repeating the background */
     background-repeat: no-repeat;
