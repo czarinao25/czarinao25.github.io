@@ -1,256 +1,197 @@
 :root {
-    --primaryText: #fbf8f3;          /* porch-column white */
-    --secondaryText: #9fd0ff;        /* sky */
-    --primary: rgba(150, 66, 40, .88);        /* brick */
-    --secondary: rgba(24, 92, 160, .90);      /* open section: deep sky */
-    --buttonHover: rgba(120, 50, 30, .92);    /* shaded brick */
-    --smallButtonHover: rgba(200, 161, 74, .35); /* dry-grass gold */
-    --railing: rgba(24, 21, 20, .62);         /* railing black */
-    --headingFont: "Fraunces", Georgia, "Times New Roman", serif;
-    --bodyFont: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+    /* Porch photograph color palette */
+    --primaryText: #FFFFFF;
+    --secondaryText: #E8DDC8;
+    --primary: rgba(72, 62, 49, .75);
+    --secondary: rgba(139, 73, 61, .85);
+    --buttonHover: rgba(104, 116, 90, .85);
+    --smallButtonHover: rgba(48, 43, 39, .45);
 }
 
+/* Main page */
 html {
-    box-sizing: border-box;
-    /* keeps button boxes within phone screen width */
-    -ms-text-size-adjust: 100%;
-    -webkit-text-size-adjust: 100%;
-    height: 100%;
-}
-
-*,
-*:before,
-*:after {
-    box-sizing: inherit;
+    min-height: 100%;
 }
 
 body {
     margin: 0;
-    min-height: 100%;
-    /* Background photo. The gradient darkens it so the white text stays readable; raise the 0.35 values for a darker photo. */
-    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(background.jpg);
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(30, 27, 24, 0.30),
+            rgba(30, 27, 24, 0.30)
+        ),
+        url("./IMG_2576.JPG");
+
     background-repeat: no-repeat;
     background-position: center;
-    /* Keeps the background still while the content scrolls */
     background-attachment: fixed;
-    /* Resizes the background image to cover the entire container */
     background-size: cover;
-    background-color: #1d1b1a; /* shows while the photo loads */
-    font-family: var(--bodyFont);
+
+    font-family: Futura, Verdana, sans-serif;
     line-height: 1.5;
     font-size: 18px;
+
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
 }
 
-h1 {
-    font-family: var(--headingFont);
-    font-weight: 700;
-    font-size: 1.35em;
-    letter-spacing: .01em;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
-}
-
-h2 {
-    font-family: var(--headingFont);
-    font-weight: 500;
-    font-size: 1.1em;
-    margin-bottom: 0;
-}
-
-img {
-    margin: .5em 1em;
-    border: 3px solid var(--primaryText);
-    border-radius: 50%;
-    height: 150px;
-    max-width: 100%;
-    object-fit: cover;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
-}
-
-.container {
-    text-align: center;
-    width: 100%;
-    padding: 0;
-    margin-right: auto;
-    margin-left: auto;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.image-container {
-    text-align: center;
-    width: 100%;
-}
-
+/* Main text */
 .main-text-color {
     color: var(--primaryText);
 }
 
-.name {
-    color: var(--secondaryText);
-    font-family: var(--headingFont);
-}
-
-.name strong {
-    background-color: var(--railing);
-    padding: 0 .2em;
-    border-radius: 4px;
-}
-
-.intro {
-    text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
-}
-
-.section-header {
-    padding-top: .5em;
-}
-
-.button,
-.intro,
-.links-container,
-.slidedown,
-.external-link {
-    width: 100%;
-    min-width: 50%;
-    padding: .5em 1em;
-    text-decoration: none;
-    color: inherit;
+/* Main content container */
+.container {
+    width: 90%;
+    max-width: 680px;
+    margin: 40px auto;
     text-align: center;
 }
 
-.button, .external-link {
-    border: 1px solid var(--primaryText);
-    border-radius: 20px;
-    box-shadow: 7px 6px 28px 1px rgba(0, 0, 0, 0.30);
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
-    background-color: var(--primary);
-    cursor: pointer;
-    transition: 0.2s all;
-    font-weight: 500;
+/* Profile image */
+.image-container {
+    margin: 20px auto;
 }
 
-.button:not(.highlight) {
-    background-color: var(--primary);
+.image-container img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
-@media (hover: hover) {
-    .button:hover { background-color: var(--buttonHover); }
-}
-
-.button.highlight {
-    background-color: var(--secondary);
-}
-
-.button:focus-visible,
-.external-link:focus-visible {
-    outline: 3px solid var(--secondaryText);
-    outline-offset: 2px;
-}
-
-.button:active, .external-link:active {
-    transform: scale(0.98);
-    /* Scaling button to 0.98 to its original size */
-    box-shadow: 3px 2px 22px 1px rgba(0, 0, 0, 0.24);
-    /* Lowering the shadow */
-}
-
+/* Introduction */
 .intro {
+    color: var(--secondaryText);
+    margin: 20px auto 35px;
+}
+
+.name {
+    color: var(--primaryText);
+}
+
+/* Section headings */
+.section-header {
+    margin: 30px 0 15px;
+}
+
+.section-header h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--primaryText);
+}
+
+/* Links container */
+.links-container {
+    width: 100%;
     margin: 0 auto;
 }
 
-.section {
-    margin-top: 1em;
+/* Main buttons */
+.button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 20px;
+    margin: 12px 0;
+
+    background-color: var(--primary);
+    color: var(--primaryText);
+
+    text-decoration: none;
+    text-align: center;
+
+    border: 1px solid rgba(232, 221, 200, .5);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.button:hover {
+    background-color: var(--buttonHover);
+}
+
+/* Expandable sections */
+.toggle {
+    font-weight: bold;
 }
 
 .slidedown {
-    margin: 0 auto;
-    padding: 0;
-    -webkit-transition: height .4s ease;
-    -o-transition: height .4s ease;
-    transition: height .4s ease;
+    display: none;
     overflow: hidden;
-    height: 0;
+    background-color: var(--secondary);
+    border-radius: 8px;
+    margin-bottom: 12px;
 }
 
+/* Content inside expandable sections */
+.description {
+    padding: 18px;
+    color: var(--secondaryText);
+}
+
+.description h2 {
+    font-family: Georgia, serif;
+    color: var(--primaryText);
+}
+
+.description p {
+    margin-bottom: 15px;
+}
+
+/* External links */
 .external-link {
-    border: 1px solid var(--primaryText);
-    border-radius: 20px;
-    background-color: var(--railing);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: .5em auto 1.5em auto;
+    display: inline-block;
+    padding: 8px 18px;
+
+    color: var(--primaryText);
+    background-color: var(--primary);
+
     text-decoration: none;
-    color: inherit;
-    height: 2em;
-    width: 6em;
+    border-radius: 5px;
+    transition: background-color .3s ease;
 }
 
 .external-link:hover {
     background-color: var(--smallButtonHover);
 }
 
-.description {
-    display: flex;
-    text-align: left;
-    flex-direction: column;
-    padding: .4em .8em;
-    margin-top: .4em;
-    background-color: var(--railing);
-    border-radius: 14px;
-}
-
-.description > p {
-    margin: .5em 0;
-}
-
+/* Footer */
 .footer {
-  font-size: .66em;
-  background-color: rgba(24, 21, 20, .7);
-  color: rgba(240, 236, 230, .85);
-  text-decoration: none;
-  width: 100%;
-  min-height: 3em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+    width: 100%;
+    padding: 15px 0;
+    text-align: center;
+
+    color: var(--secondaryText);
+    font-size: 14px;
 }
 
 .footer a {
-    color: inherit;
+    color: var(--primaryText);
 }
 
-/* Media queries change style properties according to screen width. At 540px or wider (bigger than a standard phone), .container is 540px and the buttons and intro are 85% of its width */
-@media (min-width: 540px) {
+/* Mobile layout */
+@media screen and (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+
     .container {
-        max-width: 540px;
+        width: 90%;
+        margin: 25px auto;
     }
 
-    .button,
-    .intro,
-    .slidedown {
-        width: 85%;
-    }
-}
-
-/* At 768px or wider (tablet or larger), .container is 768px and the buttons and intro are 40% of its width */
-@media (min-width: 768px) {
-    .container {
-        max-width: 768px;
+    .section-header h1 {
+        font-size: 24px;
     }
 
-    .button,
-    .intro,
-    .slidedown {
-        width: 40%;
+    .image-container img {
+        width: 125px;
+        height: 125px;
     }
 }
